@@ -806,7 +806,6 @@ a.who-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; 
   .contact-layout > * { min-width: 0; }
   .contact-layout input, .contact-layout select, .contact-layout textarea { max-width: 100%; box-sizing: border-box; }
 }
-@media (max-width: 600px) { .calendly-inline-widget { min-width: 0 !important; width: 100%; } }
 
 /* Homepage county navigation (2026-10-12) */
 .hero-area { font-family: var(--font-sans, inherit); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; color: var(--ink); margin: 1.25rem 0 0.6rem; }

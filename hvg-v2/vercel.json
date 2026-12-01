@@ -23,7 +23,12 @@
     },
     {
       "source": "/schedule",
-      "destination": "/schedule.html",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/schedule.html",
+      "destination": "/contact.html",
       "permanent": true
     },
     {
