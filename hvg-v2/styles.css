@@ -1206,7 +1206,7 @@ a.who-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; 
 .video-transcript-body { margin-top: 0.85rem; }
 .video-transcript-body p { font-size: 0.92rem; color: var(--slate); margin: 0 0 0.85rem; line-height: 1.65; }
 .video-transcript-body p:last-child { margin-bottom: 0; }
-.content-main > .video-transcript + h2 {
+.content-main > .explainer-video:first-child + .video-transcript + h2 {
   margin-top: 0.5rem;
   padding-top: 0;
   border-top: none;
