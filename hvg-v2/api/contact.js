@@ -1,5 +1,5 @@
 // Hudson Valuation Group: contact form handler (Vercel Node function).
-// Replaces Formspree. Sends (1) the inquiry to intake@ and (2) a confirmation to the client via Resend.
+// Sends (1) the inquiry to intake@ and (2) a confirmation to the client via Resend.
 // Needs env var RESEND_API_KEY (set in Vercel project settings; never commit it).
 
 const CONFIRMATION_TEMPLATE = require('./_lib/confirmation-template.js');
