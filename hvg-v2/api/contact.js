@@ -103,10 +103,16 @@ function buildConfirmation(f) {
   return { html, text };
 }
 
+const PICK_LABELS = { estate: 'Estate / Date of Death', divorce: 'Divorce', pmi: 'PMI Removal', prelisting: 'Pre-Listing', lender: 'Lender / Private' };
+
 function buildInquiry(f, src, receivedAt) {
   const rows = [
     ['Name', f.name], ['Email', f.email], ['Phone', f.phone], ['Property address', f.address],
-    ['Purpose', f.purpose], ['County', f.county], ['Additional details', f.message],
+    ['Purpose', f.purpose],
+    ...[['Request type', PICK_LABELS[f.purpose_pick]], ['Date of death', f.date_of_death], ['Client role', f.client_role],
+      ['Valuation date', f.valuation_date], ['Mortgage servicer', f.servicer], ['Listing timeline', f.list_timeline],
+      ['Lender or company', f.lender_name]].filter(([, v]) => v),
+    ['County', f.county], ['Additional details', f.message],
   ];
   const sourceRows = [
     ['How did you hear about us', f.how_did_you_hear || '(not answered)'],
@@ -170,6 +176,14 @@ module.exports = async function handler(req, res) {
     county: clean(raw.county, 60),
     message: clean(raw.message, 5000),
     how_did_you_hear: oneLine(clean(raw.how_did_you_hear, 80)),
+    // v4 optional purpose-picker fields (shown in the intake email only; never required)
+    purpose_pick: oneLine(clean(raw.purpose_pick, 20)),
+    date_of_death: oneLine(clean(raw.date_of_death, 20)),
+    client_role: oneLine(clean(raw.client_role, 60)),
+    valuation_date: oneLine(clean(raw.valuation_date, 20)),
+    servicer: oneLine(clean(raw.servicer, 120)),
+    list_timeline: oneLine(clean(raw.list_timeline, 40)),
+    lender_name: oneLine(clean(raw.lender_name, 120)),
   };
   const src = {};
   for (const k of SOURCE_KEYS) src[k] = oneLine(clean(raw[k], 500));

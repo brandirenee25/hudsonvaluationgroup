@@ -140,6 +140,16 @@
       "source": "/services",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/pay",
+      "destination": "/pay.html",
+      "permanent": true
+    },
+    {
+      "source": "/upload",
+      "destination": "/upload.html",
+      "permanent": true
     }
   ],
   "headers": [

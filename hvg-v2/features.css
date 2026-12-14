@@ -1,0 +1,76 @@
+/* v4 features: sticky bar, reviews, purpose picker, pay/upload, view transitions, hover */
+html{scroll-padding-top:72px}
+.ax-sticky{display:none}
+html.ax-on .site-nav{position:relative}
+html.ax-on .ax-sticky{display:block;position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(16,16,20,.96);border-bottom:1px solid #ffffff2a;transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s linear .35s}
+html.ax-on .ax-sticky.on{transform:none;visibility:visible;transition:transform .35s ease,visibility 0s}
+.ax-sticky-in{display:flex;align-items:center;gap:22px;height:56px;padding:0 var(--pad)}
+.ax-sticky-brand{font:400 21px/1 var(--font-serif);color:#fff;text-decoration:none;margin-right:auto;white-space:nowrap}
+.ax-sticky-brand small{font:11px/1 var(--font-sans);letter-spacing:2px;text-transform:uppercase;color:#cfc8d6;margin-left:6px}
+.ax-sticky-tel{color:#fff;text-decoration:none;font:14px/1 var(--font-sans);letter-spacing:.5px;white-space:nowrap}
+.ax-sticky-tel:hover{color:var(--l)}
+.ax-sticky-cta{background:var(--l);color:#18151a;text-decoration:none;font:11px/1 var(--font-sans);letter-spacing:1.7px;text-transform:uppercase;padding:12px 16px;white-space:nowrap;transition:background .25s}
+.ax-sticky-cta:hover{background:var(--l-hover);color:#18151a}
+@media(max-width:640px){.ax-sticky-in{gap:12px;height:52px}.ax-sticky-brand small{display:none}.ax-sticky-brand{font-size:19px}.ax-sticky-tel{font-size:13px}.ax-sticky-cta{padding:11px 11px;font-size:10px;letter-spacing:1.2px}}
+@media(max-width:360px){.ax-sticky-brand{display:none}.ax-sticky-in{justify-content:space-between}}
+
+/* reviews */
+.ax-reviews{background:var(--bg);border-top:1px solid var(--border)}
+.ax-reviews .container{max-width:980px}
+.ax-rv{position:relative;margin-top:28px}
+.ax-rv-item{margin:0;display:none}
+.ax-rv-item.is-on{display:block}
+html:not(.ax-on) .ax-rv-item{display:block;margin-bottom:40px}
+.ax-rv-item blockquote{margin:0;border:0;padding:0}
+.ax-rv-item blockquote p{font:400 clamp(30px,3.6vw,52px)/1.12 var(--font-serif);color:var(--ink);letter-spacing:-.02em;margin:0}
+.ax-rv-item figcaption{margin-top:22px;font:12px/1.5 var(--font-sans);letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+.ax-rv-item.ax-ph blockquote p{color:var(--muted);font-style:italic}
+.ax-rv-nav{display:none;align-items:center;gap:18px;margin-top:30px}
+html.ax-on .ax-rv-nav{display:flex}
+.ax-rv-nav button{appearance:none;background:transparent;border:1px solid var(--border);color:var(--ink);width:46px;height:46px;font:18px/1 var(--font-sans);cursor:pointer;transition:border-color .25s,background .25s}
+.ax-rv-nav button:hover:not(:disabled){border-color:var(--violet);background:var(--gold-pale)}
+.ax-rv-nav button:disabled{opacity:.35;cursor:default}
+.ax-rv-count{font:12px/1 var(--font-sans);letter-spacing:2px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){.ax-rv-item.is-on{animation:axRvIn .5s ease both}}
+@keyframes axRvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* purpose picker */
+.ax-picker{border:0;padding:0;margin:0 0 1.25rem;min-width:0}
+.ax-picker legend{font-weight:500;color:var(--ink);margin-bottom:.6rem;padding:0}
+.ax-picker-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ax-picker-opts label{position:relative;display:flex;align-items:center;min-height:52px;padding:12px 14px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:15px;color:var(--ink);transition:border-color .2s,background .2s}
+.ax-picker-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.ax-picker-opts label:hover{border-color:var(--violet)}
+.ax-picker-opts label:has(input:checked){border-color:var(--violet);background:var(--gold-pale);box-shadow:inset 3px 0 0 var(--violet)}
+.ax-picker-opts label:has(input:focus-visible){outline:2px solid var(--violet);outline-offset:2px}
+.ax-cond[hidden]{display:none}
+.ax-upload-link{margin-top:1rem;font-size:15px}
+
+/* pay + upload + guides */
+.ax-pay{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ax-btn-disabled,.ax-btn[disabled]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.ax-pay-note{font-size:15px;color:var(--muted)}
+.ax-file-list{list-style:none;padding:0;margin:0 0 1rem}
+.ax-file-list li{padding:8px 0;border-bottom:1px solid var(--border);font-size:15px}
+.ax-guide-link{margin-top:1.25rem}
+.ax-guide-link a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* refined hover */
+@media(hover:hover){
+  .ax-btn,.btn{transition:background .3s,color .3s,transform .3s}
+  .ax-row a,.mk-county-card,.footer-col a{transition:color .25s,opacity .25s}
+  .footer-col a:hover{color:var(--l)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .ax-btn:hover,.btn:hover,.ax-sticky-cta:hover{transform:translateY(-1px)}
+}
+
+/* page transitions (browsers without support simply navigate normally) */
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s;animation-timing-function:ease}
+}
+@media(prefers-reduced-motion:reduce){
+  html.ax-on .ax-sticky,html.ax-on .ax-sticky.on{transition:none}
+  .ax-rv-item.is-on{animation:none}
+}
