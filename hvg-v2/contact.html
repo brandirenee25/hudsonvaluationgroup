@@ -46,16 +46,16 @@
 <h1>Request an Appraisal</h1>
 <p class="lead">Tell us about your property and we'll respond within one business day with scope, timeline, and fee information. No pressure, no obligation.</p>
 <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem;">
-<a href="contact.html#form" style="text-decoration:none;"><div onmouseout="this.style.boxShadow='none'" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'" style="background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--radius);padding:0.85rem 1.25rem;font-size:0.88rem;color:var(--slate);cursor:pointer;transition:box-shadow 0.2s;">💰 <strong style="color:var(--ink);">Fees:</strong> Appraisal fees are quoted individually based on the property, intended use, effective date, scope of work, and assignment complexity. Contact us for a personalized quote.</div></a>
-<a href="contact.html#form" style="text-decoration:none;"><div onmouseout="this.style.boxShadow='none'" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'" style="background:var(--white);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:var(--radius);padding:0.85rem 1.25rem;font-size:0.88rem;color:var(--slate);cursor:pointer;transition:box-shadow 0.2s;">⏰ <strong style="color:var(--ink);">Response time:</strong> Fee & Availability Within One Business Day</div></a>
-<a href="contact.html#form" style="text-decoration:none;"><div onmouseout="this.style.boxShadow='none'" onmouseover="this.style.boxShadow='0 2px 8px rgba(0,0,0,0.1)'" style="background:var(--white);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--radius);padding:0.85rem 1.25rem;font-size:0.88rem;color:var(--slate);cursor:pointer;transition:box-shadow 0.2s;">📋 <strong style="color:var(--ink);">Availability:</strong> Every assignment handled personally &mdash; early inquiry recommended for time-sensitive matters</div></a>
+<a href="contact.html#form" style="text-decoration:none;"><div class="ax-rule"><strong style="color:var(--ink);">Fees:</strong> Appraisal fees are quoted individually based on the property, intended use, effective date, scope of work, and assignment complexity. Contact us for a personalized quote.</div></a>
+<a href="contact.html#form" style="text-decoration:none;"><div class="ax-rule"><strong style="color:var(--ink);">Response time:</strong> Fee & Availability Within One Business Day</div></a>
+<a href="contact.html#form" style="text-decoration:none;"><div class="ax-rule"><strong style="color:var(--ink);">Availability:</strong> Every assignment handled personally &mdash; early inquiry recommended for time-sensitive matters</div></a>
 </div>
 </div></div>
 <section><div class="container">
 <div class="contact-layout">
 <div>
 <form action="/api/contact" aria-label="Appraisal request form" id="form" method="POST">
-<div hidden id="form-error" role="alert" style="background:#fdf6ec;border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--radius);padding:0.85rem 1.25rem;margin-bottom:1.5rem;font-size:0.92rem;color:var(--ink);">Sorry, we couldn't send your request. Please check the required fields and try again, or call <a href="tel:+19252162427">(925) 216-2427</a> or email <a href="mailto:intake@hudsonvaluationgroup.com">intake@hudsonvaluationgroup.com</a>.</div>
+<div class="ax-rule" hidden id="form-error" role="alert">Sorry, we couldn't send your request. Please check the required fields and try again, or call <a href="tel:+19252162427">(925) 216-2427</a> or email <a href="mailto:intake@hudsonvaluationgroup.com">intake@hudsonvaluationgroup.com</a>.</div>
 <input name="landing_page" type="hidden" value>
 <input name="referrer" type="hidden" value>
 <input name="utm_source" type="hidden" value>
@@ -136,15 +136,15 @@
 <div class="contact-info-card">
 <h3>Contact Directly</h3>
 <div class="contact-row">
-<span aria-hidden="true" class="contact-row-icon">📞</span>
+
 <div class="contact-row-text"><a aria-label="Call 925-216-2427" href="tel:+19252162427">925-216-2427</a></div>
 </div>
 <div class="contact-row">
-<span aria-hidden="true" class="contact-row-icon">✉</span>
+
 <div class="contact-row-text"><a aria-label="Email brandi at Hudson Valuation Group" href="mailto:brandi@hudsonvaluationgroup.com">brandi@hudsonvaluationgroup.com</a></div>
 </div>
 <div class="contact-row">
-<span aria-hidden="true" class="contact-row-icon">✉</span>
+
 <div class="contact-row-text"><a aria-label="Email intake at Hudson Valuation Group" href="mailto:intake@hudsonvaluationgroup.com">intake@hudsonvaluationgroup.com</a></div>
 </div>
 <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--gold-light);">
