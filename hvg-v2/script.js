@@ -22,3 +22,18 @@ document.querySelectorAll('.year').forEach(el => {
     sessionStorage.setItem(KEY, JSON.stringify(src));
   } catch (e) {}
 })();
+
+// Mobile menu toggle (Astra restyle). Links stay in the static HTML.
+(function () {
+  var btn = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('nav-links');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+
