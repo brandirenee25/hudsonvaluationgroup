@@ -1,0 +1,42 @@
+/* Astra restyle v3: subtle scroll animations (Dec 13, 2026). Initial hidden states apply only when JS runs (.js) and motion is allowed. */
+.ax-lockup{display:none}
+.ax-lockup-h{display:block;width:54px;height:auto}
+.ax-lockup-name{display:block;font:400 40px/.95 var(--font-serif,serif);letter-spacing:9px;text-transform:uppercase;color:#f7f5f3}
+.ax-lockup-name small{display:block;font:11px/1 var(--font-sans,sans-serif);letter-spacing:5px;margin:9px 0 0 2px;color:#d5c3f1}
+.ax-lockup-line{display:block;width:110px;height:1px;background:#d5c3f1;margin:18px 0}
+.ax-lockup-person{display:block;font:12px/1.4 var(--font-sans,sans-serif);letter-spacing:5px;text-transform:uppercase;color:#e4e1e6}
+
+@media (prefers-reduced-motion: no-preference){
+  .ax-hero-media img{animation:ax-kb 30s ease-in-out infinite alternate;transform-origin:60% 60%;will-change:transform}
+  .ax-face img{animation:ax-kb-soft 34s ease-in-out infinite alternate;transform-origin:65% 35%}
+  @keyframes ax-kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+  @keyframes ax-kb-soft{from{transform:scale(1)}to{transform:scale(1.035)}}
+
+  .js .nav-logo .ax-mark,.js .nav-logo-name{animation:ax-fade .6s ease both}
+  .js .nav-logo-name{animation-delay:.12s}
+  @keyframes ax-fade{from{opacity:0}to{opacity:1}}
+
+  .js [data-ax-line],.js [data-ax-fade]{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+  .js [data-ax-line]:not(.ax-in){opacity:0;transform:scaleX(0)}
+  .js [data-ax-line]{transform-origin:left center}
+  .js [data-ax-line].ax-in + *{transition-delay:.15s}
+  .js [data-ax-fade]:not(.ax-in){opacity:0;transform:translateY(14px)}
+
+  .js [data-ax-wipe]{transition:clip-path .7s cubic-bezier(.22,.7,.25,1)}
+  .js [data-ax-wipe]:not(.ax-in){clip-path:inset(0 0 100% 0)}
+
+  .js [data-ax-lock]{transition:opacity .5s ease,transform .5s ease}
+  .js [data-ax-lock]:not(.ax-in){opacity:0;transform:translateY(8px)}
+  .js [data-ax-lock].ax-in:nth-child(2){transition-delay:.08s}
+  .js [data-ax-lock].ax-in:nth-child(3){transition-delay:.16s}
+  .js [data-ax-lock].ax-in:nth-child(4){transition-delay:.24s}
+}
+@media (max-width:700px){
+  .ax-bottom .ax-lockup{display:flex;flex-direction:column;align-items:center;margin:0 0 34px}
+}
+@media (min-width:701px){
+  .ax-bottom{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:5vw;text-align:center}
+  .ax-bottom .ax-lockup{display:flex;flex-direction:column;align-items:center;grid-column:1;grid-row:1 / span 2;justify-self:start;margin-left:2vw}
+  .ax-bottom > .ax-bottom-title,.ax-bottom > .ax-btn{grid-column:2}
+  .ax-bottom > .ax-btn{justify-self:center}
+}
